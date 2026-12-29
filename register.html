@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Student Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="brand-mark">SP</div>
+    <p class="eyebrow">STUDENT MANAGEMENT PORTAL</p>
+    <h1>Create account</h1>
+    <p class="muted">Register to access the student portal.</p>
+    <form id="registerForm" class="form-stack">
+      <label for="fullName">Full name</label>
+      <input id="fullName" required maxlength="60" placeholder="Your full name">
+      <label for="newUsername">Username</label>
+      <input id="newUsername" required minlength="3" maxlength="24" placeholder="Choose a username">
+      <label for="newPassword">Password</label>
+      <input id="newPassword" type="password" required minlength="6" placeholder="At least 6 characters">
+      <label for="confirmPassword">Confirm password</label>
+      <input id="confirmPassword" type="password" required placeholder="Re-enter password">
+      <p id="registerMessage" class="form-message" role="alert"></p>
+      <button class="btn btn-primary btn-full" type="submit">Create account</button>
+    </form>
+    <p class="auth-foot">Already registered? <a href="index.html">Back to login</a></p>
+    <p class="tiny-note">Demo only: account data is stored in this browser.</p>
+  </main>
+  <script src="js/auth.js"></script>
+</body>
+</html>

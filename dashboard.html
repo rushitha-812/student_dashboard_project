@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Student Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-page">
+  <header class="topbar">
+    <a class="top-brand" href="dashboard.html"><span class="brand-mark small">SP</span> Student Portal</a>
+    <div class="top-actions"><span id="welcomeUser" class="welcome-user"></span><button id="logoutBtn" class="btn btn-outline btn-small">Logout</button></div>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <div><p class="eyebrow">OVERVIEW</p><h1>Student dashboard</h1><p class="muted">View, add and manage student records.</p></div>
+      <button id="addStudentBtn" class="btn btn-primary">＋ Add student</button>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span class="stat-label">Total students</span><strong id="totalCount">15</strong><span class="stat-caption">Student records</span></article>
+      <article class="stat-card"><span class="stat-label">Course</span><strong> B.Tech</strong><span class="stat-caption">Undergraduate</span></article>
+      <article class="stat-card"><span class="stat-label">Portal status</span><strong class="status-live">● Active</strong><span class="stat-caption">Demo environment</span></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>Student records</h2><p class="muted small-text">Use edit to update a record or delete to remove it.</p></div>
+        <input id="searchInput" class="search-input" type="search" placeholder="Search name, ID or course..." aria-label="Search students">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Student ID</th><th>Student name</th><th>Email</th><th>Course</th><th>Year</th><th class="actions-col">Actions</th></tr></thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
+      <p id="emptyMessage" class="empty-message" hidden>No students found. Try another search or add a student.</p>
+      <div class="panel-footer"><span id="showingCount">Showing 15 students</span><span>Changes are saved in this browser</span></div>
+    </section>
+    <p class="footer-note">Student Portal · HTML, CSS & JavaScript deployment practice</p>
+  </main>
+
+  <div id="studentModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">STUDENT DETAILS</p><h2 id="modalTitle">Add student</h2></div><button id="closeModalBtn" class="icon-btn" aria-label="Close">×</button></div>
+      <form id="studentForm" class="form-grid">
+        <input type="hidden" id="studentIndex">
+        <div class="field"><label for="studentId">Student ID</label><input id="studentId" required placeholder="e.g. STU016"></div>
+        <div class="field"><label for="studentName">Full name</label><input id="studentName" required maxlength="60" placeholder="Student name"></div>
+        <div class="field field-wide"><label for="studentEmail">Email</label><input id="studentEmail" type="email" required placeholder="student@example.com"></div>
+        <div class="field"><label for="studentCourse">Course</label><select id="studentCourse"><option>B.Tech CSE</option><option>B.Tech IT</option><option>BCA</option><option>MCA</option><option>M.Tech CSE</option></select></div>
+        <div class="field"><label for="studentYear">Year</label><select id="studentYear"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+        <p id="studentFormMessage" class="form-message field-wide" role="alert"></p>
+        <div class="modal-actions field-wide"><button type="button" id="cancelBtn" class="btn btn-outline">Cancel</button><button type="submit" class="btn btn-primary">Save student</button></div>
+      </form>
+    </section>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
